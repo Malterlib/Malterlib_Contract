@@ -120,14 +120,14 @@ namespace NMib::NContract
 	{
 		CContractViolation
 			(
-				DMibKeepsArgument ch8 const *_pType
-				, DMibKeepsArgument ch8 const *_pFile
+				DMibStaticStorage ch8 const *_pType
+				, DMibStaticStorage ch8 const *_pFile
 				, int32 _Line
-				, DMibKeepsArgument ch8 const *_pFunction
+				, DMibStaticStorage ch8 const *_pFunction
 				, DMibKeepsArgument ch8 const *_pVariables
-				, DMibKeepsArgument ch8 const *_pStatement
+				, DMibStaticStorage ch8 const *_pStatement
 				, bool _bCallstack
-				, DMibKeepsArgument ch8 const *_pClassName
+				, DMibStaticStorage ch8 const *_pClassName
 			)
 		;
 
@@ -135,21 +135,21 @@ namespace NMib::NContract
 
 		uint32 f_BugId() const;
 
-		ch8 const *f_GetType() const;
-		ch8 const *f_GetFile() const;
+		DMibStaticStorage ch8 const *f_GetType() const;
+		DMibStaticStorage ch8 const *f_GetFile() const;
 		int32 f_GetLine() const;
-		ch8 const *f_GetFunction() const;
+		DMibStaticStorage ch8 const *f_GetFunction() const;
 		ch8 const *f_GetVariables() const;
-		ch8 const *f_GetStatement() const;
-		ch8 const *f_GetClassName() const;
+		DMibStaticStorage ch8 const *f_GetStatement() const;
+		DMibStaticStorage ch8 const *f_GetClassName() const;
 
 	private:
-		ch8 const *mp_pType;
-		ch8 const *mp_pFile;
-		ch8 const *mp_pFunction;
-		ch8 const *mp_pVariables;
-		ch8 const *mp_pStatement;
-		ch8 const *mp_pClassName;
+		DMibStaticStorage ch8 const *mp_pType = nullptr;
+		DMibStaticStorage ch8 const *mp_pFile = nullptr;
+		DMibStaticStorage ch8 const *mp_pFunction = nullptr;
+		ch8 const *mp_pVariables = nullptr;
+		DMibStaticStorage ch8 const *mp_pStatement = nullptr;
+		DMibStaticStorage ch8 const *mp_pClassName = nullptr;
 		int32 mp_Line;
 	};
 
@@ -177,10 +177,40 @@ namespace NMib::NContract
 	{
 #if defined DMibContract_AnyEnabled
 		// Forward declarations.
-		bool fg_HandleRequireViolation(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pVariables, ch8 const *_pStatement, bool _bCallstack);
-		bool fg_HandleEnsureViolation(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pVariables, ch8 const *_pStatement, bool _bCallstack);
-		bool fg_HandleCheckViolation(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pVariables, ch8 const *_pStatement, bool _bCallstack);
-		bool fg_HandleNeverGetHereViolation(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pVariables, bool _bCallstack);
+		auto fg_HandleRequireViolation
+			(
+				DMibStaticStorage ch8 const *_pFile
+				, int32 _Line
+				, DMibStaticStorage ch8 const *_pFunction
+				, ch8 const *_pVariables
+				, DMibStaticStorage ch8 const *_pStatement
+				, bool _bCallstack
+			)
+			-> bool
+		;
+		auto fg_HandleEnsureViolation
+			(
+				DMibStaticStorage ch8 const *_pFile
+				, int32 _Line
+				, DMibStaticStorage ch8 const *_pFunction
+				, ch8 const *_pVariables
+				, DMibStaticStorage ch8 const *_pStatement
+				, bool _bCallstack
+			)
+			-> bool
+		;
+		auto fg_HandleCheckViolation
+			(
+				DMibStaticStorage ch8 const *_pFile
+				, int32 _Line
+				, DMibStaticStorage ch8 const *_pFunction
+				, ch8 const *_pVariables
+				, DMibStaticStorage ch8 const *_pStatement
+				, bool _bCallstack
+			)
+			-> bool
+		;
+		bool fg_HandleNeverGetHereViolation(DMibStaticStorage ch8 const *_pFile, int32 _Line, DMibStaticStorage ch8 const *_pFunction, ch8 const *_pVariables, bool _bCallstack);
 
 		void fg_EnableContractsInThisThread(bool _bEnabled);
 		bool fg_ContractsEnabledInThisThread();
@@ -188,17 +218,17 @@ namespace NMib::NContract
 
 		struct CContractBase
 		{
-			CContractBase(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction, DMibKeepsArgument ch8 const *_pStatement);
+			CContractBase(DMibStaticStorage ch8 const *_pFile, int32 _Line, DMibStaticStorage ch8 const *_pFunction, DMibStaticStorage ch8 const *_pStatement);
 			operator bool () const;
 
 			template <typename tf_CVariable>
 			bool f_LogVariable(ch8 const *_pDescription, tf_CVariable const &_Var) const;
 
 		protected:
-			ch8 const *mp_pFile;
+			DMibStaticStorage ch8 const *mp_pFile = nullptr;
 			int32 mp_Line;
-			ch8 const *mp_pFunction;
-			ch8 const *mp_pStatement;
+			DMibStaticStorage ch8 const *mp_pFunction = nullptr;
+			DMibStaticStorage ch8 const *mp_pStatement = nullptr;
 			mutable NStr::CStrNonTracked mp_Variables;
 		};
 
@@ -206,10 +236,10 @@ namespace NMib::NContract
 		{
 			CContractRequire
 				(
-					DMibKeepsArgument ch8 const *_pFile
+					DMibStaticStorage ch8 const *_pFile
 					, int32 _Line
-					, DMibKeepsArgument ch8 const *_pFunction
-					, DMibKeepsArgument ch8 const *_pStatement
+					, DMibStaticStorage ch8 const *_pFunction
+					, DMibStaticStorage ch8 const *_pStatement
 				)
 				function_does_not_return_analyzer
 			;
@@ -220,10 +250,10 @@ namespace NMib::NContract
 		{
 			CContractEnsure
 				(
-					DMibKeepsArgument ch8 const *_pFile
+					DMibStaticStorage ch8 const *_pFile
 					, int32 _Line
-					, DMibKeepsArgument ch8 const *_pFunction
-					, DMibKeepsArgument ch8 const *_pStatement
+					, DMibStaticStorage ch8 const *_pFunction
+					, DMibStaticStorage ch8 const *_pStatement
 				)
 				function_does_not_return_analyzer
 			;
@@ -234,10 +264,10 @@ namespace NMib::NContract
 		{
 			CContractCheck
 				(
-					DMibKeepsArgument ch8 const *_pFile
+					DMibStaticStorage ch8 const *_pFile
 					, int32 _Line
-					, DMibKeepsArgument ch8 const *_pFunction
-					, DMibKeepsArgument ch8 const *_pStatement
+					, DMibStaticStorage ch8 const *_pFunction
+					, DMibStaticStorage ch8 const *_pStatement
 				)
 				function_does_not_return_analyzer
 			;
@@ -246,7 +276,7 @@ namespace NMib::NContract
 
 		struct CContractNeverGetHere : CContractBase
 		{
-			CContractNeverGetHere(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction) function_does_not_return_analyzer;
+			CContractNeverGetHere(DMibStaticStorage ch8 const *_pFile, int32 _Line, DMibStaticStorage ch8 const *_pFunction) function_does_not_return_analyzer;
 			bool operator = (bool _bVariablesLogged) const;
 		};
 

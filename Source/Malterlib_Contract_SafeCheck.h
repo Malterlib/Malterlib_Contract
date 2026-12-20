@@ -35,7 +35,7 @@ namespace NMib::NContract
 		do {if (!expect_analyzer(!!(d_Expression))) {if (NMib::NContract::fg_MibSafeCheck(DMibPFile, DMibPLine, #d_Expression, d_Message)) DMibPDebugBreak;}} while (false)
 #	define DMibFastCheck(d_Expression) \
 		do {if (!expect_analyzer(!!(d_Expression))) {DMibPDebugBreak; ::NMib::NContract::NPrivate::CNoReturn NoReturn; [[maybe_unused]] int Dummy = 0; Dummy = 1; ++Dummy;}} while (false)
-	bool fg_MibSafeCheck(DMibKeepsArgument ch8 const *_pFile, int32 _Line, ch8 const *_pExpression, ch8 const *_pMessage) function_does_not_return_analyzer;
+	bool fg_MibSafeCheck(DMibStaticStorage ch8 const *_pFile, int32 _Line, ch8 const *_pExpression, ch8 const *_pMessage) function_does_not_return_analyzer;
 	bool fg_MibSafeCheckSetThrowsException(bool _bThrowsException);
 #else
 	static constexpr bool gc_bSafeCheckNoExcept = true;

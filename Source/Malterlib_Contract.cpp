@@ -187,14 +187,14 @@ namespace NMib::NContract
 
 	CContractViolation::CContractViolation
 		(
-			DMibKeepsArgument ch8 const *_pType
-			, DMibKeepsArgument ch8 const *_pFile
+			DMibStaticStorage ch8 const *_pType
+			, DMibStaticStorage ch8 const *_pFile
 			, int32 _Line
-			, DMibKeepsArgument ch8 const *_pFunction
+			, DMibStaticStorage ch8 const *_pFunction
 			, DMibKeepsArgument ch8 const *_pVariables
-			, DMibKeepsArgument ch8 const *_pStatement
+			, DMibStaticStorage ch8 const *_pStatement
 			, bool _bCallstack
-			, DMibKeepsArgument ch8 const *_pClassName
+			, DMibStaticStorage ch8 const *_pClassName
 		)
 		: mp_pType(_pType)
 		, mp_pFile(_pFile)
@@ -221,12 +221,12 @@ namespace NMib::NContract
 		return (NMib::NStr::CStrNonTracked(mp_pStatement) + NMib::NStr::CStrNonTracked(mp_pFunction)).f_Hash();
 	}
 
-	ch8 const *CContractViolation::f_GetType() const
+	DMibStaticStorage ch8 const *CContractViolation::f_GetType() const
 	{
 		return mp_pType;
 	}
 
-	ch8 const *CContractViolation::f_GetFile() const
+	DMibStaticStorage ch8 const *CContractViolation::f_GetFile() const
 	{
 		return mp_pFile;
 	}
@@ -236,7 +236,7 @@ namespace NMib::NContract
 		return mp_Line;
 	}
 
-	ch8 const *CContractViolation::f_GetFunction() const
+	DMibStaticStorage ch8 const *CContractViolation::f_GetFunction() const
 	{
 		return mp_pFunction;
 	}
@@ -246,12 +246,12 @@ namespace NMib::NContract
 		return mp_pVariables;
 	}
 
-	ch8 const *CContractViolation::f_GetStatement() const
+	DMibStaticStorage ch8 const *CContractViolation::f_GetStatement() const
 	{
 		return mp_pStatement;
 	}
 
-	ch8 const *CContractViolation::f_GetClassName() const
+	DMibStaticStorage ch8 const *CContractViolation::f_GetClassName() const
 	{
 		return mp_pClassName;
 	}
@@ -400,7 +400,16 @@ namespace NMib::NContract
 	namespace NPrivate
 	{
 #ifdef DMibContractConfigure_RequireEnabled
-		bool fg_HandleRequireViolation(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pVariables, ch8 const *_pStatement, bool _bCallstack)
+		auto fg_HandleRequireViolation
+			(
+				DMibStaticStorage ch8 const *_pFile
+				, int32 _Line
+				, DMibStaticStorage ch8 const *_pFunction
+				, ch8 const *_pVariables
+				, DMibStaticStorage ch8 const *_pStatement
+				, bool _bCallstack
+			)
+			-> bool
 		{
 			if (!g_ContratLogger.f_WasDestructed() && !!(**g_ContratLogger).m_fOnContractViolation)
 			{
@@ -414,7 +423,16 @@ namespace NMib::NContract
 		}
 #endif
 #ifdef DMibContractConfigure_EnsureEnabled
-		bool fg_HandleEnsureViolation(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pVariables, ch8 const *_pStatement, bool _bCallstack)
+		auto fg_HandleEnsureViolation
+			(
+				DMibStaticStorage ch8 const *_pFile
+				, int32 _Line
+				, DMibStaticStorage ch8 const *_pFunction
+				, ch8 const *_pVariables
+				, DMibStaticStorage ch8 const *_pStatement
+				, bool _bCallstack
+			)
+			-> bool
 		{
 			if (!g_ContratLogger.f_WasDestructed() && !!(**g_ContratLogger).m_fOnContractViolation)
 			{
@@ -428,7 +446,16 @@ namespace NMib::NContract
 		}
 #endif
 #ifdef DMibContractConfigure_CheckEnabled
-		bool fg_HandleCheckViolation(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pVariables, ch8 const *_pStatement, bool _bCallstack)
+		auto fg_HandleCheckViolation
+			(
+				DMibStaticStorage ch8 const *_pFile
+				, int32 _Line
+				, DMibStaticStorage ch8 const *_pFunction
+				, ch8 const *_pVariables
+				, DMibStaticStorage ch8 const *_pStatement
+				, bool _bCallstack
+			)
+			-> bool
 		{
 			if (!g_ContratLogger.f_WasDestructed() && !!(**g_ContratLogger).m_fOnContractViolation)
 			{
@@ -442,7 +469,7 @@ namespace NMib::NContract
 		}
 #endif
 #ifdef DMibContractConfigure_NeverGetHereEnabled
-		bool fg_HandleNeverGetHereViolation(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pVariables, bool _bCallstack)
+		bool fg_HandleNeverGetHereViolation(DMibStaticStorage ch8 const *_pFile, int32 _Line, DMibStaticStorage ch8 const *_pFunction, ch8 const *_pVariables, bool _bCallstack)
 		{
 			if (!g_ContratLogger.f_WasDestructed() && !!(**g_ContratLogger).m_fOnContractViolation)
 			{
@@ -457,7 +484,7 @@ namespace NMib::NContract
 #endif
 
 #if defined DMibContract_AnyEnabled
-		CContractBase::CContractBase(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction, DMibKeepsArgument ch8 const *_pStatement)
+		CContractBase::CContractBase(DMibStaticStorage ch8 const *_pFile, int32 _Line, DMibStaticStorage ch8 const *_pFunction, DMibStaticStorage ch8 const *_pStatement)
 			: mp_pFile(_pFile)
 			, mp_Line(_Line)
 			, mp_pFunction(_pFunction)
@@ -473,7 +500,7 @@ namespace NMib::NContract
 #endif
 
 #ifdef DMibContractConfigure_RequireEnabled
-		CContractRequire::CContractRequire(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction, DMibKeepsArgument ch8 const *_pStatement)
+		CContractRequire::CContractRequire(DMibStaticStorage ch8 const *_pFile, int32 _Line, DMibStaticStorage ch8 const *_pFunction, DMibStaticStorage ch8 const *_pStatement)
 			: CContractBase(_pFile, _Line, _pFunction, _pStatement)
 		{
 		}
@@ -487,7 +514,7 @@ namespace NMib::NContract
 #endif
 
 #ifdef DMibContractConfigure_EnsureEnabled
-		CContractEnsure::CContractEnsure(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction, DMibKeepsArgument ch8 const *_pStatement)
+		CContractEnsure::CContractEnsure(DMibStaticStorage ch8 const *_pFile, int32 _Line, DMibStaticStorage ch8 const *_pFunction, DMibStaticStorage ch8 const *_pStatement)
 			: CContractBase(_pFile, _Line, _pFunction, _pStatement)
 		{
 		}
@@ -501,7 +528,7 @@ namespace NMib::NContract
 #endif
 
 #ifdef DMibContractConfigure_CheckEnabled
-		CContractCheck::CContractCheck(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction, DMibKeepsArgument ch8 const *_pStatement)
+		CContractCheck::CContractCheck(DMibStaticStorage ch8 const *_pFile, int32 _Line, DMibStaticStorage ch8 const *_pFunction, DMibStaticStorage ch8 const *_pStatement)
 			: CContractBase(_pFile, _Line, _pFunction, _pStatement)
 		{
 		}
@@ -515,7 +542,7 @@ namespace NMib::NContract
 #endif
 
 #ifdef DMibContractConfigure_NeverGetHereEnabled
-		CContractNeverGetHere::CContractNeverGetHere(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction)
+		CContractNeverGetHere::CContractNeverGetHere(DMibStaticStorage ch8 const *_pFile, int32 _Line, DMibStaticStorage ch8 const *_pFunction)
 			: CContractBase(_pFile, _Line, _pFunction, nullptr)
 		{
 		}
