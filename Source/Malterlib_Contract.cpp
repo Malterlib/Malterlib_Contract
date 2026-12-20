@@ -473,7 +473,7 @@ namespace NMib::NContract
 #endif
 
 #ifdef DMibContractConfigure_RequireEnabled
-		CContractRequire::CContractRequire(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pStatement)
+		CContractRequire::CContractRequire(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction, DMibKeepsArgument ch8 const *_pStatement)
 			: CContractBase(_pFile, _Line, _pFunction, _pStatement)
 		{
 		}
@@ -487,7 +487,7 @@ namespace NMib::NContract
 #endif
 
 #ifdef DMibContractConfigure_EnsureEnabled
-		CContractEnsure::CContractEnsure(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pStatement)
+		CContractEnsure::CContractEnsure(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction, DMibKeepsArgument ch8 const *_pStatement)
 			: CContractBase(_pFile, _Line, _pFunction, _pStatement)
 		{
 		}
@@ -501,7 +501,7 @@ namespace NMib::NContract
 #endif
 
 #ifdef DMibContractConfigure_CheckEnabled
-		CContractCheck::CContractCheck(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pStatement)
+		CContractCheck::CContractCheck(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction, DMibKeepsArgument ch8 const *_pStatement)
 			: CContractBase(_pFile, _Line, _pFunction, _pStatement)
 		{
 		}
@@ -515,7 +515,7 @@ namespace NMib::NContract
 #endif
 
 #ifdef DMibContractConfigure_NeverGetHereEnabled
-		CContractNeverGetHere::CContractNeverGetHere(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction)
+		CContractNeverGetHere::CContractNeverGetHere(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction)
 			: CContractBase(_pFile, _Line, _pFunction, nullptr)
 		{
 		}

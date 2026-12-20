@@ -204,25 +204,49 @@ namespace NMib::NContract
 
 		struct CContractRequire : CContractBase
 		{
-			CContractRequire(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pStatement) function_does_not_return_analyzer;
+			CContractRequire
+				(
+					DMibKeepsArgument ch8 const *_pFile
+					, int32 _Line
+					, DMibKeepsArgument ch8 const *_pFunction
+					, DMibKeepsArgument ch8 const *_pStatement
+				)
+				function_does_not_return_analyzer
+			;
 			bool operator = (bool _bVariablesLogged) const;
 		};
 
 		struct CContractEnsure : CContractBase
 		{
-			CContractEnsure(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pStatement) function_does_not_return_analyzer;
+			CContractEnsure
+				(
+					DMibKeepsArgument ch8 const *_pFile
+					, int32 _Line
+					, DMibKeepsArgument ch8 const *_pFunction
+					, DMibKeepsArgument ch8 const *_pStatement
+				)
+				function_does_not_return_analyzer
+			;
 			bool operator = (bool _bVariablesLogged) const;
 		};
 
 		struct CContractCheck : CContractBase
 		{
-			CContractCheck(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pStatement) function_does_not_return_analyzer;
+			CContractCheck
+				(
+					DMibKeepsArgument ch8 const *_pFile
+					, int32 _Line
+					, DMibKeepsArgument ch8 const *_pFunction
+					, DMibKeepsArgument ch8 const *_pStatement
+				)
+				function_does_not_return_analyzer
+			;
 			bool operator = (bool _bVariablesLogged) const;
 		};
 
 		struct CContractNeverGetHere : CContractBase
 		{
-			CContractNeverGetHere(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction) function_does_not_return_analyzer;
+			CContractNeverGetHere(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction) function_does_not_return_analyzer;
 			bool operator = (bool _bVariablesLogged) const;
 		};
 
