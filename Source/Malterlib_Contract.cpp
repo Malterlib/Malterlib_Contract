@@ -187,14 +187,14 @@ namespace NMib::NContract
 
 	CContractViolation::CContractViolation
 		(
-			ch8 const *_pType
-			, ch8 const *_pFile
+			DMibKeepsArgument ch8 const *_pType
+			, DMibKeepsArgument ch8 const *_pFile
 			, int32 _Line
-			, ch8 const *_pFunction
-			, ch8 const *_pVariables
-			, ch8 const *_pStatement
+			, DMibKeepsArgument ch8 const *_pFunction
+			, DMibKeepsArgument ch8 const *_pVariables
+			, DMibKeepsArgument ch8 const *_pStatement
 			, bool _bCallstack
-			, ch8 const *_pClassName
+			, DMibKeepsArgument ch8 const *_pClassName
 		)
 		: mp_pType(_pType)
 		, mp_pFile(_pFile)
@@ -457,7 +457,7 @@ namespace NMib::NContract
 #endif
 
 #if defined DMibContract_AnyEnabled
-		CContractBase::CContractBase(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pStatement)
+		CContractBase::CContractBase(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction, DMibKeepsArgument ch8 const *_pStatement)
 			: mp_pFile(_pFile)
 			, mp_Line(_Line)
 			, mp_pFunction(_pFunction)

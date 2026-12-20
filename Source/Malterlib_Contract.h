@@ -120,14 +120,14 @@ namespace NMib::NContract
 	{
 		CContractViolation
 			(
-				ch8 const *_pType
-				, ch8 const *_pFile
+				DMibKeepsArgument ch8 const *_pType
+				, DMibKeepsArgument ch8 const *_pFile
 				, int32 _Line
-				, ch8 const *_pFunction
-				, ch8 const *_pVariables
-				, ch8 const *_pStatement
+				, DMibKeepsArgument ch8 const *_pFunction
+				, DMibKeepsArgument ch8 const *_pVariables
+				, DMibKeepsArgument ch8 const *_pStatement
 				, bool _bCallstack
-				, ch8 const *_pClassName
+				, DMibKeepsArgument ch8 const *_pClassName
 			)
 		;
 
@@ -188,7 +188,7 @@ namespace NMib::NContract
 
 		struct CContractBase
 		{
-			CContractBase(ch8 const *_pFile, int32 _Line, ch8 const *_pFunction, ch8 const *_pStatement);
+			CContractBase(DMibKeepsArgument ch8 const *_pFile, int32 _Line, DMibKeepsArgument ch8 const *_pFunction, DMibKeepsArgument ch8 const *_pStatement);
 			operator bool () const;
 
 			template <typename tf_CVariable>
