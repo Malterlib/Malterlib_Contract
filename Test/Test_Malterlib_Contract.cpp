@@ -602,12 +602,12 @@ namespace
 		{
 			DMibTestCategory("Custom logger receives violations")
 			{
-				bool bCustomCalled = false;
+				NMib::NStorage::TCSharedPointer<bool> pCustomCalled = NMib::fg_Construct(false);
 				auto fOldLogger = fg_SetContractLogger
 					(
-						[&bCustomCalled](CContractViolation const &_ContractViolation)
+						[pCustomCalled](CContractViolation const &_ContractViolation)
 						{
-							bCustomCalled = true;
+							*pCustomCalled = true;
 						}
 					)
 				;
@@ -618,18 +618,18 @@ namespace
 				;
 
 				DMibCheck(false);
-				DMibExpectTrue(bCustomCalled);
+				DMibExpectTrue(*pCustomCalled);
 			};
 
 #	if defined(DMibContractConfigure_RequireEnabled) && defined(DMibContractConfigure_EnsureEnabled) && defined(DMibContractConfigure_NeverGetHereEnabled)
 			DMibTestCategory("Logger receives correct violation type for each contract")
 			{
-				CStrNonTracked ReceivedType;
+				NMib::NStorage::TCSharedPointer<CStrNonTracked> pReceivedType = NMib::fg_Construct();
 				auto fOldLogger = fg_SetContractLogger
 					(
-						[&ReceivedType](CContractViolation const &_Violation)
+						[pReceivedType](CContractViolation const &_Violation)
 						{
-							ReceivedType = _Violation.f_GetType();
+							*pReceivedType = _Violation.f_GetType();
 						}
 					)
 				;
@@ -640,29 +640,29 @@ namespace
 				;
 
 				DMibRequire(false);
-				DMibExpect(ReceivedType, ==, CStrNonTracked("Require"));
+				DMibExpect(*pReceivedType, ==, CStrNonTracked("Require"));
 
 				DMibEnsure(false);
-				DMibExpect(ReceivedType, ==, CStrNonTracked("Ensure"));
+				DMibExpect(*pReceivedType, ==, CStrNonTracked("Ensure"));
 
 				DMibCheck(false);
-				DMibExpect(ReceivedType, ==, CStrNonTracked("Check"));
+				DMibExpect(*pReceivedType, ==, CStrNonTracked("Check"));
 
 				DMibNeverGetHere;
-				DMibExpect(ReceivedType, ==, CStrNonTracked("NeverGetHere"));
+				DMibExpect(*pReceivedType, ==, CStrNonTracked("NeverGetHere"));
 			};
 #	endif
 
 			DMibTestCategory("SetContractLogger returns previous logger")
 			{
-				bool bFirstCalled = false;
-				bool bSecondCalled = false;
+				NMib::NStorage::TCSharedPointer<bool> pFirstCalled = NMib::fg_Construct(false);
+				NMib::NStorage::TCSharedPointer<bool> pSecondCalled = NMib::fg_Construct(false);
 
 				auto fOriginal = fg_SetContractLogger
 					(
-						[&bFirstCalled](CContractViolation const &_ContractViolation)
+						[pFirstCalled](CContractViolation const &_ContractViolation)
 						{
-							bFirstCalled = true;
+							*pFirstCalled = true;
 						}
 					)
 				;
@@ -674,25 +674,25 @@ namespace
 
 				auto fFirst = fg_SetContractLogger
 					(
-						[&bSecondCalled](CContractViolation const &_ContractViolation)
+						[pSecondCalled](CContractViolation const &_ContractViolation)
 						{
-							bSecondCalled = true;
+							*pSecondCalled = true;
 						}
 					)
 				;
 
 				DMibCheck(false);
-				DMibExpectFalse(bFirstCalled);
-				DMibExpectTrue(bSecondCalled);
+				DMibExpectFalse(*pFirstCalled);
+				DMibExpectTrue(*pSecondCalled);
 
 				// Restore first logger
 				fg_SetContractLogger(fFirst);
 
-				bFirstCalled = false;
-				bSecondCalled = false;
+				*pFirstCalled = false;
+				*pSecondCalled = false;
 				DMibCheck(false);
-				DMibExpectTrue(bFirstCalled);
-				DMibExpectFalse(bSecondCalled);
+				DMibExpectTrue(*pFirstCalled);
+				DMibExpectFalse(*pSecondCalled);
 			};
 		};
 #endif
