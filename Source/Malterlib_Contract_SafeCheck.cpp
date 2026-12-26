@@ -63,7 +63,7 @@ namespace NMib::NContract
 		return NStr::CStrNonTracked();
 	}
 
-	inline_never bool fg_MibSafeCheck(DMibStaticStorage ch8 const *_pFile, int32 _Line, ch8 const *_pExpression, ch8 const *_pMessage) function_does_not_return_analyzer
+	inline_never bool fg_MibSafeCheck(DMibStaticStorage ch8 const * const _pFile, int32 _Line, ch8 const *_pExpression, ch8 const *_pMessage) function_does_not_return_analyzer
 	{
 		if (!g_SafeCheckThrowsException.f_WasDestructed() && (**g_SafeCheckThrowsException).m_bThrowsException.f_Load(NAtomic::gc_MemoryOrder_Relaxed))
 		{
